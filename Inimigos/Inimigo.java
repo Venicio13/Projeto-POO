@@ -41,11 +41,13 @@ public abstract class Inimigo{
     
     //métodos abstratos
     
-    public abstract int atacar();
-    
     public abstract int ataqueEspecial();
     
     //métodos concretos
+
+    public int atacar(){
+        return Math.max(1, ((int)((1 + (Math.random() * 0.4 - 0.2)) * ataqueBase)));
+    }
     
     public void recebeDano(int dano){
        if(estaVivo()){

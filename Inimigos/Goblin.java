@@ -6,11 +6,6 @@ public class Goblin extends Inimigo{
         super("Goblin", 30, 10, 0);
     }
 
-    //ataque generico
-    @Override
-    public int atacar() {
-        return ataqueBase;
-    }
     
     //ataque duplo
     @Override

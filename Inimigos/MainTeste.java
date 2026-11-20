@@ -2,7 +2,7 @@ package Inimigos;
 public class MainTeste {
     public static void main(String[] args) {
         
-        Goblin nicolas = new Goblin();
+        Troll nicolas = new Troll();
         
         System.out.println(nicolas.getVidaAtual());
         

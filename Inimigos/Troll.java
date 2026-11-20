@@ -6,10 +6,11 @@ public class Troll extends Inimigo{
         super("Troll", 100, 20, 10);
     }
     
-    @Override 
-    public int atacar(){
-        
+
+   //ataque duplo
+   @Override 
+   public int ataqueEspecial() {
+        return ataqueBase * 2;
     }
-    
     
 }
