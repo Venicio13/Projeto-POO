@@ -2,10 +2,11 @@ package Inimigos;
 
 public class Troll extends Inimigo{
     
+
+    //troll generico
     public Troll(){
-        super("Troll", 100, 20, 10);
+        super("Troll", 100, 20, 5);
     }
-    
 
    //ataque duplo
    @Override 

@@ -3,7 +3,7 @@ public class Goblin extends Inimigo{
 
     //goblin generico
     public Goblin() {
-        super("Goblin", 30, 10, 0);
+        super("Goblin", 25, 10, 3);
     }
 
     

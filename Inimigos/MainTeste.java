@@ -2,12 +2,19 @@ package Inimigos;
 public class MainTeste {
     public static void main(String[] args) {
         
-        Troll nicolas = new Troll();
-        
-        System.out.println(nicolas.getVidaAtual());
-        
-        nicolas.recebeDano(10);
-        
-        System.out.println(nicolas.getVidaAtual());
+        Inimigo t = new Troll();
+
+        Inimigo g = new Goblin();
+
+        System.out.println(g.getVidaAtual());
+
+        g.recebeDano(t.atacar());
+
+        System.out.println(g.getVidaAtual());
+
+        g.cura();
+
+        System.out.println(g.getVidaAtual());
+
     }
 }
