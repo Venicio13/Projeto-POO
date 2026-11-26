@@ -3,10 +3,9 @@ public class Goblin extends Inimigo{
 
     //goblin generico
     public Goblin() {
-        super("Goblin", 25, 10, 3);
+        super("Goblin", 25, 10, 2, 3);
     }
 
-    
     //ataque duplo
     @Override
     public int ataqueEspecial() {

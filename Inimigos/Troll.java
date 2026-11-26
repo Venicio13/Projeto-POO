@@ -5,7 +5,7 @@ public class Troll extends Inimigo{
 
     //troll generico
     public Troll(){
-        super("Troll", 100, 20, 5);
+        super("Troll", 100, 20, 5, 4);
     }
 
    //ataque duplo
