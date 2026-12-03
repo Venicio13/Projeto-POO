@@ -2,25 +2,20 @@ package Inimigos;
 
 public class MainTeste {
     public static void main(String[] args) {
+        Inimigo p = new PortaInferno();
 
-        Inimigo g = new Goblin();
-mostra("Inicial", g, -1);
+        for(int i = 1; i <= 5; i++){
+            System.out.println("Turno " + i + ": " + p.agir() + " | vida " + p.getVidaAtual());
+        }
 
-g.recebeDano(20);   // dano efetivo 17 -> vida 8 (abaixo de 30% de 25 = 7,5? ver nota)
-mostra("Apos dano 20", g, -1);
+        p.recebeDano(16);   // dano efetivo 10 -> vida 50
+        System.out.println("Apos dano 16: vida " + p.getVidaAtual());
 
-mostra("Turno 1", g, g.agir());   // ataca, nao cura
-mostra("Turno 2", g, g.agir());   // ataca, nao cura
-mostra("Turno 3", g, g.agir());   // especial (20)
-mostra("Turno 4", g, g.agir());   // ataca
+        p.recebeDano(3);    // 3 - 6 é negativo, vale o dano mínimo 1 -> vida 49
+        System.out.println("Apos dano 3: vida " + p.getVidaAtual());
 
-    }
-
-    // retorno -1 significa "nao chamou agir, so mostrando o estado"
-    private static void mostra(String rotulo, Inimigo e, int retorno) {
-        String saida = (retorno >= 0) ? " | agir() devolveu " + retorno : "";
-        System.out.println(rotulo + ": vida " + e.getVidaAtual() + "/" + e.getVidaMax()
-                + " | curas usadas " + e.curasUsadas
-                + " | vivo? " + e.estaVivo() + saida);
+        p.recebeDano(999);
+        System.out.println("Apos 999: vida " + p.getVidaAtual() + " | vivo? " + p.estaVivo());
+        System.out.println("Morta agir(): " + p.agir());
     }
 }
