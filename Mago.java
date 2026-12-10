@@ -9,6 +9,8 @@ public class Mago extends Personagem{
 
     public Mago(String nome){
         super(nome, 80, 80, 18, 5);
+        getInventario().adicionarItem(new PocaoVida(), 1);
+        getInventario().adicionarItem(new PocaoMana(), 2);
     }
     public int getManaMaxima() {
         return manaMaxima;

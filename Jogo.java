@@ -84,10 +84,11 @@ public class Jogo {
             System.out.println("\nO que você deseja fazer?");
             System.out.println("1 - Explorar (sortear próximo evento)");
             System.out.println("2 - Ver status do personagem");
-            System.out.println("3 - Sair do jogo");
+            System.out.println("3 - Abrir inventário");
+            System.out.println("4 - Sair do jogo");
             System.out.print("Sua escolha: ");
 
-            int escolha = EventoBatalha.lerOpcao(1, 3);
+            int escolha = EventoBatalha.lerOpcao(1, 4);
 
             if (escolha == 1) {
                 Evento evento = tabelaEventos.sortearEvento();
@@ -98,6 +99,8 @@ public class Jogo {
                 }
             } else if (escolha == 2) {
                 exibirStatus();
+            } else if (escolha == 3) {
+                jogador.getInventario().abrirMenu(jogador);
             } else {
                 System.out.println("\nObrigado por jogar. Até a próxima jornada.");
                 break;

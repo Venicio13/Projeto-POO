@@ -54,21 +54,33 @@ public class EventoBatalha implements Evento {
             System.out.println("Inimigo: " + inimigo.getNome() + " | Vida: " + alvo.getVidaAtual() + "/" + inimigo.getVidaMax());
             System.out.println("-----------------------------------------");
 
-            System.out.println("Escolha a sua ação:");
-            if (jogador instanceof Guerreiro) {
-                System.out.println("1 - Ataque básico (espada)");
-                System.out.println("2 - Golpe pesado (prepara ou desfere 3x de dano)");
-                System.out.println("3 - Postura defensiva (+3 de defesa por 4 turnos)");
-            } else if (jogador instanceof Mago) {
-                System.out.println("1 - Ataque básico (cajado)");
-                System.out.println("2 - Bola de fogo (dano alto, gasta 20 de mana)");
-                System.out.println("3 - Meditar (recuperar 10 de mana)");
+            while (true) {
+                System.out.println("Escolha a sua ação:");
+                if (jogador instanceof Guerreiro) {
+                    System.out.println("1 - Ataque básico (espada)");
+                    System.out.println("2 - Golpe pesado (prepara ou desfere 3x de dano)");
+                    System.out.println("3 - Postura defensiva (+3 de defesa por 4 turnos)");
+                } else if (jogador instanceof Mago) {
+                    System.out.println("1 - Ataque básico (cajado)");
+                    System.out.println("2 - Bola de fogo (dano alto, gasta 20 de mana)");
+                    System.out.println("3 - Meditar (recuperar 10 de mana)");
+                }
+                System.out.println("4 - Usar item do inventário");
+
+                System.out.print("Sua ação (1 a 4): ");
+                int opcao = lerOpcao(1, 4);
+
+                if (opcao == 4) {
+                    if (jogador.getInventario().abrirMenu(jogador)) {
+                        break;
+                    }
+                    System.out.println();
+                    continue;
+                }
+
+                executarAcaoJogador(jogador, alvo, opcao);
+                break;
             }
-
-            System.out.print("Sua ação (1 a 3): ");
-            int opcao = lerOpcao(1, 3);
-
-            executarAcaoJogador(jogador, alvo, opcao);
 
             if (!alvo.estaVivo()) {
                 System.out.println("\n" + inimigo.getNome() + " caiu derrotado. Você venceu a batalha.");

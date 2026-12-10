@@ -18,20 +18,28 @@ public class EventoBau implements Evento {
         }
 
         double sorteio = Math.random();
-        if (sorteio < 0.35) {
+        if (sorteio < 0.25) {
             int dano = 12;
             jogador.receberDano(dano);
             System.out.println("\nO baú estava protegido por uma armadilha de dardos.");
             System.out.println("Você perdeu " + dano + " pontos de vida. Vida atual: "
                     + Math.max(0, jogador.getVidaAtual()) + "/" + jogador.getVidaMaxima());
+        } else if (sorteio < 0.50) {
+            Item item = new PocaoVida();
+            jogador.getInventario().adicionarItem(item);
+            System.out.println("\nVocê encontrou: " + item.getNome() + " (guardado no inventário).");
         } else if (sorteio < 0.70) {
-            jogador.setAtaque(jogador.getAtaque() + 2);
-            System.out.println("\nVocê encontrou uma lâmina encantada dentro do baú.");
-            System.out.println("Seu ataque aumentou em +2. Ataque atual: " + jogador.getAtaque());
+            Item item = new PocaoMana();
+            jogador.getInventario().adicionarItem(item);
+            System.out.println("\nVocê encontrou: " + item.getNome() + " (guardado no inventário).");
+        } else if (sorteio < 0.85) {
+            Item item = new ElixirForca();
+            jogador.getInventario().adicionarItem(item);
+            System.out.println("\nVocê encontrou: " + item.getNome() + " (guardado no inventário).");
         } else {
-            jogador.setDefesa(jogador.getDefesa() + 2);
-            System.out.println("\nVocê encontrou um amuleto protetor dentro do baú.");
-            System.out.println("Sua defesa aumentou em +2. Defesa atual: " + jogador.getDefesa());
+            Item item = new ElixirDefesa();
+            jogador.getInventario().adicionarItem(item);
+            System.out.println("\nVocê encontrou: " + item.getNome() + " (guardado no inventário).");
         }
         System.out.println("=========================================");
     }

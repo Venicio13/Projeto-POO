@@ -11,6 +11,7 @@ public class Guerreiro extends Personagem {
 
     public Guerreiro(String nome){
         super(nome, 100, 100, 15, 10);
+        getInventario().adicionarItem(new PocaoVida(), 2);
     }
     public void Aumento(){
         rodadasDeDefesaRestantes = 4;

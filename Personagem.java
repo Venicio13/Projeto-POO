@@ -5,6 +5,7 @@ public abstract class Personagem implements Combatente{
     private final int vidaMaxima;
     private int defesa;
     private int ataque;
+    private final Inventario inventario;
 
     public Personagem(String nome, int vidaAtual, int vidaMaxima, int ataque, int defesa){
         this.nome = nome;
@@ -12,6 +13,11 @@ public abstract class Personagem implements Combatente{
         this.vidaMaxima = vidaMaxima;
         this.ataque = ataque;
         this.defesa = defesa;
+        this.inventario = new Inventario();
+    }
+
+    public Inventario getInventario() {
+        return inventario;
     }
 
     public String getNome() {
