@@ -1,10 +1,15 @@
+package personagens;
+
+import itens.Inventario;
+
 public abstract class Personagem implements Combatente{
-    
+
     private String nome;
     private int vidaAtual;
     private final int vidaMaxima;
     private int defesa;
     private int ataque;
+    private final Inventario inventario;
 
     public Personagem(String nome, int vidaAtual, int vidaMaxima, int ataque, int defesa){
         this.nome = nome;
@@ -12,6 +17,11 @@ public abstract class Personagem implements Combatente{
         this.vidaMaxima = vidaMaxima;
         this.ataque = ataque;
         this.defesa = defesa;
+        this.inventario = new Inventario();
+    }
+
+    public final Inventario getInventario() {
+        return inventario;
     }
 
     public String getNome() {
@@ -21,7 +31,7 @@ public abstract class Personagem implements Combatente{
     public void setNome(String nome) {
         this.nome = nome;
     }
-    @Override 
+    @Override
     public int getVidaAtual() {
         return vidaAtual;
     }
@@ -39,6 +49,10 @@ public abstract class Personagem implements Combatente{
         return defesa;
     }
 
+    public void melhorarDefesa(int bonus) {
+        defesa += bonus;
+    }
+
     public void setDefesa(int defesa) {
         this.defesa = defesa;
     }
@@ -50,23 +64,19 @@ public abstract class Personagem implements Combatente{
     public void setAtaque(int ataque) {
         this.ataque = ataque;
     }
-    @Override 
+    @Override
     public void ataqueBasico(Combatente alvo){
         int dano = Math.max(0, getAtaque() - alvo.getDefesa());
         alvo.receberDano(dano);
     }
     @Override
     public void receberDano(int danoBruto){
-        setVidaAtual(getVidaAtual() - danoBruto);
+        setVidaAtual(Math.max(0, getVidaAtual() - Math.max(0, danoBruto)));
     }
 
     @Override
     public boolean estaVivo (){
         return getVidaAtual() > 0;
     }
-
-
-
-
 
 }

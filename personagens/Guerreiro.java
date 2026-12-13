@@ -1,15 +1,23 @@
-public class Guerreiro extends Personagem {
-    
+package personagens;
+
+import itens.PocaoVida;
+
+public final class Guerreiro extends Personagem {
+
     private int rodadasDeDefesaRestantes;
     private boolean golpePesadoCarregado;
-
 
     public Guerreiro(String nome, int vidaAtual, int vidaMaxima, int ataque, int defesa){
         super(nome, vidaAtual, vidaMaxima, ataque, defesa);
 
     }
+
+    public Guerreiro(String nome){
+        super(nome, 100, 100, 15, 7);
+        getInventario().adicionarItem(new PocaoVida(), 2);
+    }
     public void Aumento(){
-        rodadasDeDefesaRestantes = 4;
+        rodadasDeDefesaRestantes = 3;
     }
     @Override
     public int getDefesa() {
@@ -22,7 +30,12 @@ public class Guerreiro extends Personagem {
             rodadasDeDefesaRestantes--;
         }
     }
-    
+
+    public void encerrarCombate() {
+        golpePesadoCarregado = false;
+        rodadasDeDefesaRestantes = 0;
+    }
+
     public void prepararGolpePesado() {
         golpePesadoCarregado = true;
     }
