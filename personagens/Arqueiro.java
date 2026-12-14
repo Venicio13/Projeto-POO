@@ -1,7 +1,5 @@
 package personagens;
 
-import itens.PocaoVida;
-
 public final class Arqueiro extends Personagem {
     private static final int FOCO_MAXIMO = 2;
     private int foco;
@@ -12,7 +10,6 @@ public final class Arqueiro extends Personagem {
 
     public Arqueiro(String nome) {
         this(nome, 100, 100, 19, 8);
-        getInventario().adicionarItem(new PocaoVida(), 2);
     }
 
     public int getFoco() {

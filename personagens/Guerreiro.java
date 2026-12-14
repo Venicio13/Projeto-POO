@@ -1,7 +1,5 @@
 package personagens;
 
-import itens.PocaoVida;
-
 public final class Guerreiro extends Personagem {
 
     private int rodadasDeDefesaRestantes;
@@ -14,7 +12,6 @@ public final class Guerreiro extends Personagem {
 
     public Guerreiro(String nome){
         super(nome, 115, 115, 15, 7);
-        getInventario().adicionarItem(new PocaoVida(), 2);
     }
     public void Aumento(){
         rodadasDeDefesaRestantes = 3;
