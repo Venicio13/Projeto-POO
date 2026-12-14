@@ -1,5 +1,8 @@
 package personagens;
 
+import itens.PocaoVida;
+import itens.PocaoMana;
+
 public final class Mago extends Personagem{
     protected int manaAtual = 100;
     protected final int manaMaxima = 100;
@@ -11,6 +14,8 @@ public final class Mago extends Personagem{
 
     public Mago(String nome){
         super(nome, 90, 90, 21, 9);
+        getInventario().adicionarItem(new PocaoVida(), 1);
+        getInventario().adicionarItem(new PocaoMana(), 2);
     }
     public int getManaMaxima() {
         return manaMaxima;
