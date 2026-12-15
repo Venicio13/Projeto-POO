@@ -47,6 +47,12 @@ Na última etapa, o herói recupera toda a vida e o Mago também recupera a mana
 | `itens/` | Gerencia inventário, poções e elixires. |
 | `util/` | Centraliza a leitura do teclado e os sorteios. |
 
+## Diagrama de classes UML
+
+[Ver todos os diagramas e a legenda](docs/uml/README.md) · [Personagens](docs/uml/personagens.svg) · [Eventos](docs/uml/eventos.svg) · [Inimigos](docs/uml/inimigos.svg) · [Inventário](docs/uml/itens.svg)
+
+![Visão geral das classes de O Sino de Valebruma](docs/uml/projeto.svg)
+
 ## Programação orientada a objetos
 
 O método `Personagem.ataqueBasico(Combatente alvo)` consulta a defesa pelo contrato de `Combatente`. O adaptador `InimigoCombatenteAdapter` permite que os heróis ataquem inimigos pela mesma interface.
