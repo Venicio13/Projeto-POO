@@ -1,6 +1,6 @@
 # Diagramas de classes UML
 
-As cinco vistas mostram os 37 tipos declarados nos arquivos Java e a classe interna `Inventario.Slot`. Os compartimentos destacam os atributos e métodos relevantes para cada relação. Construtores e métodos de acesso repetitivos foram omitidos.
+As cinco vistas mostram os 36 tipos declarados nos arquivos Java e a classe interna `Inventario.Slot`. Os compartimentos destacam os atributos e métodos relevantes para cada relação. Construtores e métodos de acesso repetitivos foram omitidos.
 
 No VS Code, abra este arquivo e pressione **Ctrl+Shift+V** para visualizar os diagramas. Para ampliar uma imagem, abra o arquivo SVG pelo título da seção.
 
@@ -35,7 +35,7 @@ Quando o combate chama `jogador.ataqueBasico(alvo)`, o Arqueiro executa o ataque
 
 ## [Inimigos](inimigos.svg)
 
-`Inimigo.agir()` decide quando executar o ataque especial. Cada subclasse implementa `ataqueEspecial()`. O adaptador expõe o inimigo como um `Combatente`. A classe auxiliar `MainTeste` testa a Porta do Inferno.
+`Inimigo.agir()` decide quando executar o ataque especial. Cada subclasse implementa `ataqueEspecial()`. O adaptador expõe o inimigo como um `Combatente`.
 
 ![Adaptador e dez subclasses de Inimigo](inimigos.svg)
 
