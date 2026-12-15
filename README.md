@@ -6,6 +6,12 @@ RPG de turnos em Java para a terceira avaliação de Programação Orientada a O
 
 Use a branch [main](https://github.com/Venicio13/Projeto-POO/tree/main) e um JDK com `javac` e `java` disponíveis no terminal. O projeto foi testado com o JDK 21.
 
+### Interface gráfica no Windows
+
+Baixe o projeto completo e extraia o ZIP ou clone o repositório. Com o JDK 21 instalado, abra a pasta [interface-grafica](interface-grafica/README.md) e dê dois cliques em `Jogar.bat`. Na primeira execução, o atalho compila o jogo e cria `Valebruma.jar` automaticamente.
+
+### Terminal
+
 Na pasta raiz do projeto, execute os comandos em linhas separadas.
 
 ```sh
