@@ -1,7 +1,7 @@
 package eventos;
 
-import personagens.Personagem;
 import personagens.Mago;
+import personagens.Personagem;
 
 public class EventoCura implements Evento {
 
@@ -20,7 +20,7 @@ public class EventoCura implements Evento {
         System.out.println("\n=========================================");
         System.out.println("Evento: Fonte de cura");
         System.out.println("=========================================");
-        System.out.println("Nicolas von, o velho sineiro, espera junto à fonte com uma caneca de água.");
+        System.out.println("Nicolas von, o velho sineiro, espera junto a fonte com uma caneca de agua.");
         System.out.println("— Beba. E lembre-se: quando Baphomet parecer vencido, a fúria dele vai despertar.");
 
         int vidaAntes = jogador.getVidaAtual();
